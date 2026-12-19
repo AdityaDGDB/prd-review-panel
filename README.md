@@ -1,0 +1,84 @@
+# PRD Review Panel
+
+Cross-functional review of a product requirements document, before the review meeting.
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-API-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-5%20passing-2EA44F?style=flat-square)
+
+![PRD Review Panel](docs/screenshot.png)
+
+## Overview
+
+PRD Review Panel assesses a product spec from five functional perspectives: engineering, design,
+data science, finance, and legal & trust. Each reviewer returns a score, a one-sentence assessment,
+its most important concern and the question it would raise in the review. The tool combines these
+into a readiness score, a section-coverage check and three recommended actions.
+
+## Problem
+
+Most PRD feedback is predictable: undefined success metrics, unbounded scope, unquantified cost,
+missing risk assessment. It usually surfaces late, in the review meeting, after estimates and design
+work have already started. Surfacing it while the document is still a draft shortens the review cycle.
+
+## How it works
+
+```mermaid
+flowchart LR
+    PRD[PRD text] --> C[Section coverage<br/>rule-based]
+    PRD --> K{API key}
+    K -->|available| G[Gemini<br/>five reviewer assessments<br/>structured JSON]
+    K -->|not available| O[Offline review<br/>derived from coverage]
+    G --> R[Readiness score<br/>recommended actions]
+    O --> R
+    C --> R
+    R --> E[Markdown export]
+```
+
+| Component | File |
+|---|---|
+| Reviewer definitions, prompt, scoring, coverage check, export | `review.py` |
+| Gemini client (JSON output, retry on rate limits) | `llm.py` |
+| Interface | `app.py`, `ui.py` |
+
+## Design decisions
+
+| Decision | Rationale |
+|---|---|
+| Separate functional reviewers rather than a single reviewer | A single reviewer averages perspectives. Separate reviewers expose the trade-offs a real review has to resolve, such as design scope versus cost. |
+| Each reviewer states the question it will ask | A score is easy to ignore; a specific question can be answered in the document before the meeting. |
+| Configurable review style (Supportive, Direct, Critical) | The same gaps, calibrated to the audience: an early draft or an approval-ready spec. |
+| Section coverage is rule-based | Detecting a missing metrics section does not need a model. It is instant, free and deterministic. |
+| Offline mode | The tool works without an API key, so anyone can evaluate it immediately. |
+
+## Success metrics
+
+| Metric | Definition |
+|---|---|
+| Activation | Share of sessions that review a user-provided document rather than the sample |
+| Iteration rate | Share of reviews followed by an edit and a second review with a higher score |
+| Quality guardrail | Reviews flagged as inaccurate, per 100 reviews |
+
+## Getting started
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+To enable model-based reviews, add `GEMINI_API_KEY=...` to a `.env` file (excluded from Git) or
+enter a key in the sidebar. The model can be changed with the `GEMINI_MODEL` environment variable
+(default `gemini-3.5-flash-lite`).
+
+Run the tests (offline, no key required):
+
+```bash
+python -m unittest discover tests
+```
+
+## Roadmap
+
+- Import from `.docx` and Google Docs
+- Configurable reviewer panels (for example Sales or Customer Support)
+- Version comparison: review two drafts and report what improved
