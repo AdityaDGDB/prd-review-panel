@@ -2,6 +2,10 @@
 
 Cross-functional review of a product requirements document, before the review meeting.
 
+[![Open the live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://prd-review-panel.streamlit.app)
+
+**Live demo:** [prd-review-panel.streamlit.app](https://prd-review-panel.streamlit.app). No sign-in or API key needed.
+
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-components-18181B?style=flat-square&logo=shadcnui&logoColor=white)
