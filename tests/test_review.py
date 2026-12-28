@@ -45,7 +45,7 @@ class ReviewTests(unittest.TestCase):
         at.button[0].click().run()
         self.assertFalse(at.exception)
         self.assertIn("panel", at.session_state.result)  # review rendered (metric cards are shadcn components)
-        self.assertTrue(any("Assessment" in h.proto.body for h in at.get("html")))
+        self.assertTrue(any("Reviewer feedback" in h.proto.body for h in at.get("html")))
 
 
 if __name__ == "__main__":
