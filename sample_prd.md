@@ -1,19 +1,19 @@
-# Smart Shuffle for Cadence
+# Smart Reorder for Ladle
 
 ## Problem
-Listeners on Cadence skip a lot when shuffle plays songs that don't fit their mood. Shuffle feels random in a bad way, and our users tell us they keep switching playlists.
+Customers on Ladle, a food delivery app, spend too long deciding what to order. Most people reorder the same few dishes, but they have to search for the restaurant and rebuild the basket every time, and many give up before checking out.
 
 ## Users
-Free and premium listeners who use shuffle on their own playlists, mostly on mobile.
+Regular customers who order at least twice a month, mostly on mobile around lunch and dinner time.
 
 ## Solution
-Use an LLM to reorder the shuffle queue so songs flow better: similar energy and BPM next to each other, and a short "why this song" note under each track. Users can turn it on with a toggle on the playlist screen.
+Use an LLM to suggest a ready-made basket on the home screen based on past orders, time of day and which restaurants are open, with a short "why this suggestion" note under each item. Customers can add the whole basket to the cart in one tap.
 
 ## Requirements
-- Toggle on every playlist
-- Reorder the next 20 songs in under 2 seconds
-- Show a one-line reason for each song
-- Works offline with the last generated order
+- Suggested basket on the home screen for signed-in customers
+- Generate a suggestion in under 2 seconds
+- Show a one-line reason for each item
+- Hide items that are sold out or from closed restaurants
 
 ## Timeline
 Build in Q1, ship to everyone in Q2.
